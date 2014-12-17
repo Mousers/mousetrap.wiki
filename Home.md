@@ -26,8 +26,8 @@ ___The issue tracker in this project is solely for project management. All bugs 
 
 # Working on code
 
-* Follow steps here: https://github.com/waffleio/waffle.io/wiki/Pull-Requests-&-Automatic-Work-Tracking
-* ... except that we will not merge our PRs (pull requests). Instead:
+1. For each issue start on the development branch
+2. Follow steps on (waffle.io FAQ)[https://github.com/waffleio/waffle.io/wiki/Pull-Requests-&-Automatic-Work-Tracking] ... except that we will not merge our PRs (pull requests). Instead:
     1. After the review, squash your changes into a single commit, and push again.
     2. Create a patch from your PR
     3. Attach patch to bugzilla ticket
