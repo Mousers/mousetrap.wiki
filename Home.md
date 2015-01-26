@@ -26,12 +26,19 @@ ___The issue tracker in this project is solely for project management. All bugs 
 
 # Working on code
 
-1. For each issue start on the development branch
-2. Follow steps on [waffle.io FAQ](https://github.com/waffleio/waffle.io/wiki/Pull-Requests-&-Automatic-Work-Tracking) ... except that we will not merge our PRs (pull requests). Instead:
-    1. After the review, squash your changes into a single commit, and push again.
-    2. Create a patch from your PR
-    3. Attach patch to bugzilla ticket
-* Mark issue done in waffle.io
+1. Each sprint we'll use a sprint branch (e.g., `sp2`)
+2. Create and publish a branch for each story (e.g., `sp2_12` where 12 is the issue number on waffle.io)
+3. Work on story branch until your team is satisfied, pushing code as you go.
+4. Squash branch to a single commit
+5. Within your team, for each story in sprint
+    1. Create a branch for a story (e.g., `sp2g1_12` where 12 is the issue number on waffle.io).
+    2. Work on that story until your team is done with it. Keep pushing your code to the remote repository.
+    3. Integrate changes from sprint branch (other group may have updated it); more coding; more testing
+    4. Repeat 2-3 until "done"
+    5. Squash branch to 1 commit (spend time to make a good commit message; include all authors in commit message)
+    6. Possibly 3, 4, and 5 again
+    7. Merge story branch into sprint branch
+    8. Grab patch for story commit and post it to bugzilla ticket
 
 # Other resources
 * http://blog.kevinbrown.in/
