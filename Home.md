@@ -32,3 +32,6 @@ ___The issue tracker in this project is solely for project management. All bugs 
     2. Create a patch from your PR
     3. Attach patch to bugzilla ticket
 * Mark issue done in waffle.io
+
+# Other resources
+* http://blog.kevinbrown.in/
