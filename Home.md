@@ -12,6 +12,44 @@ ___The issue tracker in this project is solely for project management. All bugs 
 * We use milestones to track epics (a collection of related stories whose value to the client is only realized when all are done; highly dependent; e.g., port to python 3; may span multiple sprints)
 * We use theme labels to track themes (a collection of related stories whose value to the client may be delivered incrementally; the related stories are loosely connected; e.g., improve performance; may span multiple sprints)
 
+# Starting a sprint branch
+
+Each sprint takes place in a separate branch. We start sprints like this (assuming new sprint is `sprint2`):
+
+```bash
+git clone git@github.com:Mousers/mousetrap.git mousetrap_new_sprint    # clone a fresh repository
+cd mousetrap_new_sprint       # Get into the fresh repository
+git checkout gnome3-wip       # Start on gnome3-wip, the upstream development branch
+git pull origin gnome3-wip    # Make sure it's up to date
+git checkout -b sprint2       # Create a new branch, sprint2, and check it out
+git push -u origin sprint2    # Publish sprint2
+cd ..                         # Return to parent directory
+rm -rf mousetrap_new_sprint   # Delete the repository
+```
+You don't have to use a clean repository. But I like to. It ensures that I'm in a known state.
+
+# Ending a sprint branch
+
+When we are done with a sprint, its branch will have one commit per story. It might be counter intuitive, but we don't ever merge sprint branches back into the development branch: currently `gnome3-wip`. The reason is that `gnome3-wip` is controlled by upstream (git://git.gnome.org/mousetrap). What gets into it and what doesn't is up to the MosueTrap maintainers. To upstream our code, we post patches from our sprint branches to bugzilla.gnome.org.
+
+# Pulling changes from upstream
+
+When contributions are committed upstream, we update our repository as follows.
+
+```bash
+git clone git@github.com:Mousers/mousetrap.git mousetrap_update
+cd mousetrap_update
+git checkout gnome3-wip
+git pull --ff-only https://github.com/GNOME/mousetrap.git gnome3-wip
+git push origin gnome3-wip
+cd ..
+rm -rf mousetrap_update
+```
+Notice we are pulling from github.com/GNOME/mousetrap.git. This is a mirror of git.gnome.org/mousetrap.
+
+Updating our repository is very disruptive, as all outstanding sprint and story branches would also have to be updated (both locally and shared). A safe procedure for doing this still needs to be worked out.
+
+
 # Working on issues
 
 * Don't do any work unless there is an issue in the tracker for that work.
