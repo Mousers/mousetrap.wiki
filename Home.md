@@ -17,14 +17,14 @@ ___The issue tracker in this project is solely for project management. All bugs 
 Each sprint takes place in a separate branch. We start sprints like this (assuming new sprint is `sprint2`):
 
 ```bash
-git clone git@github.com:Mousers/mousetrap.git mousetrap_new_sprint    # clone a fresh repository
-cd mousetrap_new_sprint       # Get into the fresh repository
+git clone git@github.com:Mousers/mousetrap.git mousetrap_temp    # clone a fresh repository
+cd mousetrap_temp             # Get into the fresh repository
 git checkout gnome3-wip       # Start on gnome3-wip, the upstream development branch
 git pull origin gnome3-wip    # Make sure it's up to date
 git checkout -b sprint2       # Create a new branch, sprint2, and check it out
 git push -u origin sprint2    # Publish sprint2
 cd ..                         # Return to parent directory
-rm -rf mousetrap_new_sprint   # Delete the repository
+rm -rf mousetrap_temp         # Delete the repository
 ```
 You don't have to use a clean repository. But I like to. It ensures that I'm in a known state.
 
@@ -32,23 +32,29 @@ You don't have to use a clean repository. But I like to. It ensures that I'm in 
 
 When we are done with a sprint, its branch will have one commit per story. It might be counter intuitive, but we don't ever merge sprint branches back into the development branch: currently `gnome3-wip`. The reason is that `gnome3-wip` is controlled by upstream (git://git.gnome.org/mousetrap). What gets into it and what doesn't is up to the MosueTrap maintainers. To upstream our code, we post patches from our sprint branches to bugzilla.gnome.org.
 
-# Pulling changes from upstream
+# Updating from upstream
 
-When contributions are committed upstream, we update our repository as follows.
+This should happen at 2 times:
+
+1. Near the end of a sprint, when story branches have stabilized
+2. Between sprints
+
+In both cases, there should be no uncommitted/unpublished changes in local repositories. In fact, for simplicity, you'll clone a clean repository (and can delete the old if you are confident you have no uncommitted/unpublished changes).
+
+First, we update this shared repository as follows:
 
 ```bash
-git clone git@github.com:Mousers/mousetrap.git mousetrap_update
-cd mousetrap_update
+git clone git@github.com:Mousers/mousetrap.git mousetrap_temp
+cd mousetrap_temp
 git checkout gnome3-wip
 git pull --ff-only https://github.com/GNOME/mousetrap.git gnome3-wip
 git push origin gnome3-wip
 cd ..
-rm -rf mousetrap_update
+rm -rf mousetrap_temp
 ```
+If this is a mid-sprint update, the sprint and story
+
 Notice we are pulling from github.com/GNOME/mousetrap.git. This is a mirror of git.gnome.org/mousetrap.
-
-Updating our repository is very disruptive, as all outstanding sprint and story branches would also have to be updated (both locally and shared). A safe procedure for doing this still needs to be worked out.
-
 
 # Working on issues
 
