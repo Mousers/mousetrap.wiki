@@ -1,5 +1,3 @@
-# Sprint workflow
-
 ```
 For each sprint
     Create sprint branch off of development branch
