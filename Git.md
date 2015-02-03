@@ -40,6 +40,7 @@ git pull --rebase       # ensure that we're up to date
 git push                # publish work
 ```
 
+Note: always use `--rebase` with `git pull`.
 
 ## Preparing a squashed branch
 
@@ -49,4 +50,35 @@ git pull --rebase                 # ensure we're up to date
 git checkout -b issue#2-squashed  # create and checkout branch
 git rebase -i gnome3-wip          # rebase against upstream development branch
 git push -u issue#2-squashed      # publish squashed branch
+```
+
+
+## Coping with mid-sprint, upstream changes
+
+If the upstream development branch changes, we need to update our work based on those changes. First, we synchronize our upstream development branch to match the upstream repository.
+
+```
+git checkout gnome3-wip                                                # check out development branch to update
+git pull --ff-only https://github.com/GNOME/mousetrap.git gnome3-wip   # update our branch
+git push origin gnome3-wip                                             # push changes to our shared repo
+```
+The second line, with --ff-only, should work as long as no one has been committing to `gnome3-wip`. This should be the case. We do not change `gnome3-wip` directly. This is always a mirror of upstream. If this doesn't work, we have bigger problems. Call a professional!
+
+Now all branches that were created off of `gnome3-wip` (i.e., all story branches) need to be rebased off of the new version of gnome3-wip.
+
+```
+git checkout gnome3-wip
+git pull --ff-only               # --ff-only isn't necessary; but if it fails, you know you've done something wrong
+git checkout issue#2
+git pull --rebase                # make sure our local copy of issue#2 is up-to-date with remote version
+git rebase gnome3-wip            # rebase issue#2 on the new version of gnome3-wip
+git push --force origin issue#2  # the force is necessary because we are rewriting history
+```
+
+But now, all other local repositories need to be updated. The steps below that all local changes have already been committed.
+
+```
+git checkout issue#2
+git fetch origin
+git pull --rebase
 ```
