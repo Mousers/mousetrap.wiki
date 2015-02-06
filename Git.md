@@ -45,11 +45,11 @@ Note: always use `--rebase` with `git pull`.
 ## Preparing a squashed branch
 
 ```
-git checkout issue#2              # ensure we're on the right branch
-git pull --rebase                 # ensure we're up to date; resolve conflicts
-git checkout -b issue#2-squashed  # create and checkout branch
-git rebase -i gnome3-wip          # rebase against upstream development branch
-git push -u issue#2-squashed      # publish squashed branch
+git checkout issue#2                     # ensure we're on the right branch
+git pull --rebase                        # ensure we're up to date; resolve conflicts
+git checkout -b issue#2-squashed         # create and checkout branch
+git rebase -i gnome3-wip                 # rebase against upstream development branch
+git push -u origin issue#2-squashed      # publish squashed branch
 ```
 
 ## Preparing a patch
