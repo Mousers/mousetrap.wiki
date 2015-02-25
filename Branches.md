@@ -15,7 +15,7 @@ Information on our branches.
 
 Below is a list of branches and their status. "Committed" means that it has been committed upstream and the changes are now in master. "Defunct" means that it is no longer valid and should not be used. "Active" means that it is in use. "Empty" means that there is no new code in that branch. "Integration" means that it is the integration branch for the named sprint.
 
-Last updated 2015-02-25, 8:42 ET by Stoney
+Last updated 2015-02-25, 1:10 ET by Stoney
 
 - issue#14 [committed via squashed]
 - issue#14-squashed [committed]
@@ -26,6 +26,7 @@ Last updated 2015-02-25, 8:42 ET by Stoney
 - issue#19s4 [active]
 - issue#40 [defunct, empty]
 - issue#43 [defunct, empty]
+- issue#83s4 [active]
 - issue#9 [committed via squashed]
 - issue#9-squashed [committed]
 - gnome3-wip [defunct]
